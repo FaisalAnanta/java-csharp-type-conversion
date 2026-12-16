@@ -1,7 +1,7 @@
 import subprocess, re, json, glob, os
-CSC=glob.glob("/usr/lib/dotnet/sdk/*/Roslyn/bincore/csc.dll")[0]
-REF=glob.glob("/usr/lib/dotnet/packs/Microsoft.NETCore.App.Ref/*/ref/net8.0")[0]
-RT=glob.glob("/usr/lib/dotnet/shared/Microsoft.NETCore.App/*")[0].split("/")[-1]
+CSC=glob.glob("/home/icalzzz/.dotnet/sdk/*/Roslyn/bincore/csc.dll")[0]
+REF=glob.glob("/home/icalzzz/.dotnet/packs/Microsoft.NETCore.App.Ref/*/ref/net8.0")[0]
+RT=glob.glob("/home/icalzzz/.dotnet/shared/Microsoft.NETCore.App/*")[0].split("/")[-1]
 refs=[f"-r:{p}" for p in glob.glob(REF+"/*.dll")]
 env=dict(os.environ,DOTNET_CLI_TELEMETRY_OPTOUT="1",DOTNET_NOLOGO="1")
 def csc(src,out):

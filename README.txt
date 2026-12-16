@@ -1,5 +1,5 @@
 Paket replikasi: Analisis konversi tipe Java vs C#
-Lingkungan saat eksperimen: WSL Ubuntu 26.04.1 LTS x86-64, OpenJDK 21.0.12.1 (javac 21.0.12.1), .NET SDK 8.0.404 (runtime 8.0.11), Python 3.14.4.
+Lingkungan saat eksperimen: OpenJDK 21 (javac 21.0.12.1), .NET SDK 8.0.131 (runtime 8.0.31), Ubuntu 24.04 x86-64.
 
 Langkah:
 1. python3 gen.py      -> membuat GenA.java/GenA.cs (uji kompilasi) dan GenB.java/GenB.cs (uji run-time)

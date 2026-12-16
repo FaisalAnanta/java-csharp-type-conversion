@@ -1,0 +1,49 @@
+IMPL pasangan=42 cocok-oracle Java=42 C#=42 beda-antar-bahasa=[]
+  diterima: 19 ditolak: 23
+
+CONST (kons : target -> Java / C#)
+  100 ['byte:A/A', 'short:A/A', 'char:A/R', 'int:A/A', 'long:A/A', 'float:A/A', 'double:A/A']
+  300 ['byte:R/R', 'short:A/A', 'char:A/R', 'int:A/A', 'long:A/A', 'float:A/A', 'double:A/A']
+  -1 ['byte:A/A', 'short:A/A', 'char:R/R', 'int:A/A', 'long:A/A', 'float:A/A', 'double:A/A']
+  70000 ['byte:R/R', 'short:R/R', 'char:R/R', 'int:A/A', 'long:A/A', 'float:A/A', 'double:A/A']
+  n=28 cocok-oracle Java=28 C#=28 beda-antar-bahasa=2 ['CONST:100:char', 'CONST:300:char']
+
+COMP (x += y), Java diterima: 49 /49 ; C# diterima: 26 /49
+  cocok prediksi aturan spesifikasi C#: 49 /49; tidak cocok: []
+  Java ditolak: []
+  COMPC Java/C#: [('byte', True, True), ('short', True, True), ('char', True, False), ('int', True, True), ('long', True, True), ('float', True, True), ('double', True, True)]
+
+OUTPUT sama: False  baris: 100
+baris berbeda: 8
+  J: FCAST:5:int=2147483647:long=10000000000:short=-1:byte=-1:char=65535 
+  C: FCAST:5:int=-2147483648:long=10000000000:short=0:byte=0:char=0
+  J: FCASTF:5:int=2147483647:long=10000000000 
+  C: FCASTF:5:int=-2147483648:long=10000000000
+  J: FCAST:7:int=2147483647:long=9223372036854775807:short=-1:byte=-1:char=65535 
+  C: FCAST:7:int=-2147483648:long=-9223372036854775808:short=0:byte=0:char=0
+  J: FCASTF:7:int=2147483647:long=9223372036854775807 
+  C: FCASTF:7:int=-2147483648:long=-9223372036854775808
+  J: FCAST:9:int=0:long=0:short=0:byte=0:char=0 
+  C: FCAST:9:int=-2147483648:long=-9223372036854775808:short=0:byte=0:char=0
+  J: FCASTF:9:int=0:long=0 
+  C: FCASTF:9:int=-2147483648:long=-9223372036854775808
+  J: FCAST:10:int=2147483647:long=9223372036854775807:short=-1:byte=-1:char=65535 
+  C: FCAST:10:int=-2147483648:long=-9223372036854775808:short=0:byte=0:char=0
+  J: FCASTF:10:int=2147483647:long=9223372036854775807 
+  C: FCASTF:10:int=-2147483648:long=-9223372036854775808
+OP tipe hasil (Java): Counter({'int': 16, 'double': 13, 'float': 11, 'long': 9})
+LOSS:
+  LOSS:int>float:16777216:16777216:0
+  LOSS:int>float:16777217:16777216:1
+  LOSS:int>float:123456789:123456792:1
+  LOSS:int>double:16777216:16777216:0
+  LOSS:int>double:16777217:16777217:0
+  LOSS:int>double:123456789:123456789:0
+  LOSS:long>float:16777217:16777216:1
+  LOSS:long>float:123456789012:123456790528:1
+  LOSS:long>float:9007199254740992:9007199254740992:0
+  LOSS:long>float:9007199254740993:9007199254740992:1
+  LOSS:long>double:16777217:16777217:0
+  LOSS:long>double:123456789012:123456789012:0
+  LOSS:long>double:9007199254740992:9007199254740992:0
+  LOSS:long>double:9007199254740993:9007199254740992:1
